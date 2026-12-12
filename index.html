@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thieron Cook | Portfolio</title>
+<meta name="claude:search" content="A football-themed personal portfolio for a computer science student. It opens with a ball-into-the-net loading animation, then shows an interactive tactics-board pitch you can shoot on, a five-a-side lineup of skills, a season timeline, project slots, a keepy-uppy mini-game and a contact band. Striped pitch-green bands, chalk lines and orange accents, like a matchday programme or developer homepage.">
+<!-- EDIT: these describe your site when the link is shared -->
+<meta name="description" content="Thieron Cook: computer science student at the University of Virginia focused on AI and data. Graduating May 2027.">
+<meta property="og:title" content="Thieron Cook">
+<meta property="og:description" content="CS student at UVA focused on AI and data. Graduating May 2027.">
+<meta name="theme-color" content="#1d6a3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%2312211a' stroke-width='2'/%3E%3Cpath d='M16 9.5l6.2 4.5-2.4 7.3h-7.6L9.8 14z' fill='%2312211a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Plan: a matchday programme. Striped pitch green leads, chalk white lines, one orange accent (corner flag / UVA orange). Big Shoulders for stadium lettering, Barlow for reading. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a12);--ink:light-dark(#12211a,#e8efe9);--mut:light-dark(#4b5d52,#a3b5a9);--line:light-dark(#dbe4dd,#21382a);--card:light-dark(#f0f5f1,#12281b);--pitch:light-dark(#1d6a3b,#123f25);--pitch2:light-dark(#237544,#16482b);--deep:light-dark(#0f3a22,#07130c);--chalk:#f5f8f2;--acc:#ff6b1a;--acc-ink:light-dark(#b33a04,#ff8d4f);--disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.03;margin:0}
+h2{font-size:clamp(38px,5vw,54px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.band{padding:clamp(64px,9vw,112px) 0}
+.pitchbg{background:repeating-linear-gradient(90deg,var(--pitch) 0 90px,var(--pitch2) 90px 180px);color:var(--chalk)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#12211a}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#loader{display:none}}
+</style>
+<noscript><style>#loader{display:none}</style></noscript>
+</head>
+<body>
+
+<!-- ============ LOADER: ball into the net ============ -->
+<style>
+#loader{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:6px;background:repeating-linear-gradient(90deg,#1d6a3b 0 70px,#237544 70px 140px);color:#f5f8f2;transition:transform .7s cubic-bezier(.75,0,.25,1);animation:ldhide .01s 6s forwards}
+#loader.out{transform:translateY(-100%)}
+@keyframes ldhide{to{visibility:hidden;pointer-events:none}}
+.ld-svg{width:min(80vw,400px);height:auto;overflow:visible}
+#ld-net{transform-box:fill-box;transform-origin:50% 50%}
+#ld-net.hit{animation:bulge .6s ease-out}
+@keyframes bulge{30%{transform:scale(1.08,1.06)}65%{transform:scale(.98)}}
+.ld-goal{font:900 clamp(64px,13vw,120px)/.9 var(--disp);margin:0;color:#ff6b1a;transform:scale(0);height:.9em}
+.ld-goal.show{animation:popin .55s cubic-bezier(.2,1.7,.4,1) forwards}
+@keyframes popin{to{transform:scale(1)}}
+.ld-name{margin:6px 0 0;font:800 26px/1 var(--disp)}
+.ld-skip{position:absolute;right:16px;bottom:16px;background:none;border:2px solid rgba(245,248,242,.6);color:#f5f8f2;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px var(--body);cursor:pointer}
+</style>
+<div id="loader">
+  <svg class="ld-svg" viewBox="0 0 320 220" role="img" aria-label="A football flies into the net">
+    <defs><pattern id="mesh2" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H11M0 0V11" stroke="#f5f8f2" stroke-opacity=".55" stroke-width="1.2"/></pattern></defs>
+    <path d="M0 177H320" stroke="#f5f8f2" stroke-opacity=".5" stroke-width="3"/>
+    <g id="ld-net"><rect x="74" y="44" width="172" height="131" fill="url(#mesh2)"/></g>
+    <path d="M70 177V40H250V177" fill="none" stroke="#f5f8f2" stroke-width="7" stroke-linejoin="round"/>
+    <circle id="ld-rip" cx="172" cy="104" r="0" fill="none" stroke="#f5f8f2" stroke-width="3"/>
+    <g id="ld-ball" transform="translate(24 214)">
+      <circle r="16" fill="#fff" stroke="#12211a" stroke-width="2"/>
+      <path d="M0-6.8 6.5-2.1 4 5.5H-4L-6.5-2.1Z" fill="#12211a"/>
+      <path d="M0-16-3-11H3ZM15.2-4.9 9.8-3.9 11.5 1.5ZM9.4 13 6.2 8.6 3 12.9ZM-9.4 13-6.2 8.6-3 12.9ZM-15.2-4.9-9.8-3.9-11.5 1.5Z" fill="#12211a"/>
+    </g>
+  </svg>
+  <p class="ld-goal" id="ld-goal">Goal!</p>
+  <p class="ld-name">Thieron Cook</p>
+  <button class="ld-skip" id="ld-skip" type="button">Skip intro</button>
+</div>
+
+<!-- ============ HEADER with match clock ============ -->
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--chalk)}
+.bar-in{display:flex;align-items:center;gap:20px;min-height:62px}
+.mark{font:800 25px/1 var(--disp);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{padding:10px 12px;text-decoration:none;font-weight:600;font-size:15px;border-radius:8px;white-space:nowrap;flex:none}
+.nav a:hover{background:rgba(245,248,242,.1)}
+.clock{display:flex;align-items:center;gap:10px;justify-content:flex-end;min-width:104px}
+.clock span{font:800 24px/1 var(--disp);min-width:2.4ch;text-align:right}
+.clock i{display:block;width:56px;height:6px;border-radius:3px;background:rgba(245,248,242,.2);overflow:hidden}
+.clock b{display:block;height:100%;width:0;background:var(--acc)}
+@media(max-width:780px){.bar-in{flex-wrap:wrap;row-gap:0;padding-top:10px}.nav{order:3;width:100%;margin:0 -12px}.clock{margin-left:auto}html{scroll-padding-top:116px}}
+</style>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top">Thieron Cook</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#lineup">Skills</a><a href="#season">Journey</a><a href="#work">Projects</a><a href="#halftime">Play</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="clock" title="How far you've scrolled, as a match clock"><span id="min">0'</span><i><b id="clk"></b></i></div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO: interactive tactics board ============ -->
+<style>
+.hero{padding:clamp(36px,6vw,76px) 0 clamp(44px,6vw,84px)}
+.hero-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,9.5vw,124px);font-weight:900;line-height:.9}
+.lede{font-size:clamp(18px,1.7vw,21px);max-width:34ch;margin:22px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:28px 0 0;font-size:15px}
+.hint button{min-height:40px;padding:0 16px;font-size:15px}
+#tally{font-weight:700;flex-basis:100%}
+.hero-fig{margin:0}
+#board{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero figcaption{font-size:15px;opacity:.9;margin-top:6px}
+#board .tok text{font:800 19px var(--disp);fill:#12211a;text-anchor:middle}
+#board .tok .lbl{font:600 15px var(--body);fill:#f5f8f2;paint-order:stroke;stroke:rgba(0,0,0,.3);stroke-width:4px}
+#board .ring{transform-box:fill-box;transform-origin:center;opacity:0}
+#board .rcv .ring{animation:ring .7s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
+#net{transform-box:fill-box;transform-origin:0 50%}
+#net.hit{animation:bulgex .6s ease-out}
+@keyframes bulgex{30%{transform:scaleX(1.5)}65%{transform:scaleX(.9)}}
+.pop{font:900 36px var(--disp);fill:#fff;opacity:0;text-anchor:middle;paint-order:stroke;stroke:#12211a;stroke-width:5px;transform-box:fill-box;transform-origin:center}
+.pop.show{animation:popsvg 1.7s ease-out forwards}
+@keyframes popsvg{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.1)}22%{transform:scale(1)}78%{opacity:1}100%{opacity:0}}
+.pass{stroke-dasharray:1;stroke-dashoffset:1}
+@media(max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#board .tok .lbl{font-size:22px}#board .tok text{font-size:22px}}
+</style>
+<section id="top" class="hero pitchbg">
+  <div class="wrap hero-in">
+    <div>
+      <h1>Thieron Cook</h1>
+      <p class="lede">Computer science student at the University of Virginia, focused on AI and data. Graduating May 2027 and ready for my first full-time role.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn" href="#work">See projects</a>
+      </div>
+      <p class="hint">Click the pitch to take a shot. <button class="btn" id="shoot" type="button">Shoot</button> <span id="tally" aria-live="polite">0 goals from 0 shots</span></p>
+    </div>
+    <figure class="hero-fig">
+      <svg id="board" viewBox="0 0 640 480" role="img" aria-label="Tactics board: a passing move labelled ask, collect, model, ship, ending in a goal">
+        <defs><pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="#f5f8f2" stroke-opacity=".7" stroke-width="1"/></pattern></defs>
+        <g fill="none" stroke="#f5f8f2" stroke-opacity=".8" stroke-width="2.5">
+          <path d="M40 20H600V460H40Z"/>
+          <path d="M40 170A70 70 0 0 1 40 310"/>
+          <rect x="470" y="120" width="130" height="240"/>
+          <rect x="560" y="190" width="40" height="100"/>
+          <path d="M470 206.8A60 60 0 0 0 470 273.2"/>
+          <path d="M590 20A10 10 0 0 0 600 30M590 460A10 10 0 0 1 600 450"/>
+        </g>
+        <circle cx="520" cy="240" r="3.5" fill="#f5f8f2"/><circle cx="40" cy="240" r="3.5" fill="#f5f8f2"/>
+        <g fill="none" stroke="#f5f8f2" stroke-width="3" stroke-linecap="round">
+          <path class="pass" pathLength="1" d="M110 330Q150 210 250 150"/>
+          <path class="pass" pathLength="1" d="M250 150Q350 190 380 320"/>
+          <path class="pass" pathLength="1" d="M380 320Q480 300 520 200"/>
+          <path class="pass" pathLength="1" d="M520 200Q580 205 616 232"/>
+        </g>
+        <g stroke="#f5f8f2" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round">
+          <path d="M192 252l16 16M208 252l-16 16M312 207l16 16M328 207l-16 16M442 272l16 16M458 272l-16 16M447 142l16 16M463 142l-16 16"/>
+        </g>
+        <g class="tok" transform="translate(110 330)"><circle class="ring" r="18" fill="none" stroke="#ff6b1a" stroke-width="3"/><circle r="18" fill="#ff6b1a"/><text y="7">4</text><text class="lbl" y="42">Ask</text></g>
+        <g class="tok" transform="translate(250 150)"><circle class="ring" r="18" fill="none" stroke="#ff6b1a" stroke-width="3"/><circle r="18" fill="#ff6b1a"/><text y="7">8</text><text class="lbl" y="-28">Collect</text></g>
+        <g class="tok" transform="translate(380 320)"><circle class="ring" r="18" fill="none" stroke="#ff6b1a" stroke-width="3"/><circle r="18" fill="#ff6b1a"/><text y="7">10</text><text class="lbl" y="42">Model</text></g>
+        <g class="tok" transform="translate(520 200)"><circle class="ring" r="18" fill="none" stroke="#ff6b1a" stroke-width="3"/><circle r="18" fill="#ff6b1a"/><text y="7">9</text><text class="lbl" y="-28">Ship</text></g>
+        <g id="gk" transform="translate(592 240)"><circle r="13" fill="#12211a" stroke="#f5f8f2" stroke-width="2.5"/></g>
+        <rect id="net" x="602" y="212" width="22" height="56" fill="url(#mesh)" stroke="#f5f8f2" stroke-width="3"/>
+        <circle id="rip" cx="612" cy="240" r="0" fill="none" stroke="#f5f8f2" stroke-width="3"/>
+        <g id="ball" transform="translate(110 330)"><circle r="8.5" fill="#fff" stroke="#12211a" stroke-width="1.6"/><path d="M0-3.6 3.4-1.1 2.1 2.9H-2.1L-3.4-1.1Z" fill="#12211a"/></g>
+        <text id="pop" class="pop" x="560" y="200">Goal!</text>
+      </svg>
+      <figcaption>How I work, drawn as a passing move: ask the question, collect the data, model it, ship it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ABOUT: scouting report ============ -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.about h2{margin-bottom:24px}
+.about p{max-width:60ch;margin:0 0 16px}
+.report{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,34px)}
+.rep-top{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.rep-top svg{width:72px;height:auto;flex:none}
+.rep-top h3{font-size:32px}
+.rep-top p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.report dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px}
+.report dt,.report dd{padding:11px 0;border-top:1px solid var(--line)}
+.report dt{color:var(--mut);font-size:15px}
+.report dd{margin:0;font-weight:600}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band">
+  <div class="wrap about">
+    <div>
+      <h2>Scouting report</h2>
+      <p>I'm a computer science student at the University of Virginia, concentrating in artificial intelligence with a minor in data science. I graduate in May 2027.</p>
+      <p>I started coding in high school through AP Computer Science Principles and AP Computer Science A, and Python has been my main language ever since. These days I'm most drawn to AI and data work, with software engineering and security close behind.</p>
+      <p>Away from the keyboard, you can usually find me watching football (Soccer), playing video games, or hunting down good coffee.
+    </div>
+    <div class="report">
+      <div class="rep-top">
+        <svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4 94 18V60C94 90 72 108 50 116 28 108 6 90 6 60V18Z" fill="#1d6a3b" stroke="#ff6b1a" stroke-width="5"/><path d="M28 14V100M50 8V114M72 14V100" stroke="#237544" stroke-width="12" opacity=".9"/><path d="M50 4 94 18V60C94 90 72 108 50 116 28 108 6 90 6 60V18Z" fill="none" stroke="#ff6b1a" stroke-width="5"/><text x="50" y="74" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="40" fill="#f5f8f2">TC</text></svg>
+        <div><h3>Player profile</h3><p>The essentials, at a glance</p></div>
+      </div>
+      <dl>
+        <dt>Full name</dt><dd>Thieron Kaleb Bean Cook</dd>
+        <dt>Club</dt><dd>University of Virginia</dd>
+        <dt>Position</dt><dd>Computer science, AI concentration</dd>
+        <dt>Minor</dt><dd>Data science</dd>
+        <dt>Home ground</dt><dd>Staunton, Virginia</dd>
+        <dt>Stronger foot</dt><dd>Python</dd>
+        <dt>Contract ends</dt><dd>May 2027 (graduation)</dd>
+        <dt>Looking for</dt><dd>AI, data science, software engineering and security roles</dd>
+        <dt>Will relocate</dt><dd>Yes, in the US or abroad</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+<!-- ============ SKILLS: five-a-side lineup ============ -->
+<style>
+.lu-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:36px}
+.lu-head p{margin:0;max-width:40ch;font-size:18px}
+.lu-grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mini{position:relative;aspect-ratio:3/4;border-radius:16px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 12.5%,rgba(0,0,0,.07) 12.5% 25%)}
+.mini svg{position:absolute;inset:0;width:100%;height:100%}
+.pick{font:inherit;cursor:pointer}
+.mini .pick{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:4px;background:none;border:0;color:var(--chalk);padding:4px;border-radius:12px}
+.mini .pick b{width:clamp(46px,12vw,60px);aspect-ratio:1;border-radius:50%;background:var(--acc);color:#12211a;display:grid;place-items:center;font:800 27px/1 var(--disp);box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.mini .pick span{font-weight:700;font-size:14px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mini .pick[aria-pressed=true] b{background:var(--chalk);transform:scale(1.14)}
+.lu-card{background:var(--deep);border-radius:22px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,3vw,36px);align-items:start}
+.lu-n{font:900 clamp(96px,14vw,180px)/.8 var(--disp);color:var(--acc)}
+.lu-pos{margin:0;font-weight:600;opacity:.8}
+.lu-card h3{font-size:clamp(36px,4.5vw,54px);margin:6px 0 12px}
+#lu-d{max-width:44ch;font-size:18px;margin:0}
+.bench-wrap{grid-column:1/-1;margin-top:32px;padding-top:24px;border-top:1px solid rgba(245,248,242,.18)}
+.bench-wrap h4{font-size:24px;margin-bottom:12px}
+.bench{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(245,248,242,.55);background:none;color:var(--chalk);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--chalk);color:#12211a;border-color:var(--chalk)}
+@media(max-width:860px){.lu-grid{grid-template-columns:minmax(0,1fr)}.mini{max-width:430px;width:100%;margin:0 auto}}
+@media(max-width:480px){.lu-card{grid-template-columns:minmax(0,1fr)}.lu-n{font-size:84px;margin-bottom:8px}}
+</style>
+<section id="lineup" class="band pitchbg">
+  <div class="wrap">
+    <div class="lu-head">
+      <h2>My five-a-side</h2>
+      <p>The core stack I start every match with. Tap a player—or bring a sub off the bench—to see what they bring to the pitch.</p>
+    </div>
+    <div class="lu-grid">
+      <div class="mini">
+        <svg viewBox="0 0 300 400" aria-hidden="true" fill="none" stroke="#f5f8f2" stroke-opacity=".75" stroke-width="2.5">
+          <rect x="12" y="12" width="276" height="376" rx="2"/><path d="M12 200H288"/><circle cx="150" cy="200" r="42"/>
+          <rect x="80" y="12" width="140" height="62"/><rect x="80" y="326" width="140" height="62"/>
+          <rect x="120" y="12" width="60" height="24"/><rect x="120" y="364" width="60" height="24"/>
+        </svg>
+        <!-- EDIT: change data-t (skill) and data-d (description) to update a player -->
+        <button class="pick" type="button" style="left:50%;top:17%" aria-pressed="true" data-n="9" data-pos="Striker" data-t="Python" data-d="My clinical finisher and first-choice language. Used across PyTorch, pandas, and scikit-learn for data pipelines, scraping, and rapid prototyping."><b>9</b><span>Python</span></button>
+        <button class="pick" type="button" style="left:50%;top:41%" aria-pressed="false" data-n="8" data-pos="Box-to-Box Midfield" data-t="AI & Machine Learning" data-d="My CS concentration. From neural networks to Reinforcement Learning, linking raw data to intelligent models that make decisions on the fly."><b>8</b><span>AI & ML</span></button>
+        <button class="pick" type="button" style="left:26%;top:64%" aria-pressed="false" data-n="5" data-pos="Ball-Playing Defender" data-t="Data Science" data-d="My minor and analytical engine. Cleaning messy datasets, running statistical experiments, and translating numbers into tactical insights."><b>5</b><span>Data Science</span></button>
+        <button class="pick" type="button" style="left:74%;top:64%" aria-pressed="false" data-n="4" data-pos="Defensive Anchor" data-t="Databases & Backend" data-d="Designing relational schemas in PostgreSQL and MySQL, writing clean SQL, and shipping reliable Django and Supabase backends."><b>4</b><span>Databases</span></button>
+        <button class="pick" type="button" style="left:50%;top:87%" aria-pressed="false" data-n="1" data-pos="Goalkeeper" data-t="Cybersecurity" data-d="UVA Cybersecurity Focal Path—including Defense Against the Dark Arts and AI-Powered Security. Keeping threats out of the net is the keeper's job."><b>1</b><span>Security</span></button>
+      </div>
+      <div class="lu-card" aria-live="polite">
+        <span class="lu-n" id="lu-n">9</span>
+        <div>
+          <p class="lu-pos" id="lu-pos">Striker</p>
+          <h3 id="lu-t">Python</h3>
+          <p id="lu-d">My clinical finisher and first-choice language. Used across PyTorch, pandas, and scikit-learn for data pipelines, scraping, and rapid prototyping.</p>
+        </div>
+        <div class="bench-wrap">
+          <h4>On the bench</h4>
+          <div class="bench">
+            <button class="pick chip" type="button" aria-pressed="false" data-n="17" data-pos="Super Sub" data-t="Datacenter Systems" data-d="Graduate-level Networking Infrastructure coursework: understanding how hardware, memory, and high-speed interconnects power large-scale ML.">Datacenter systems</button>
+            <button class="pick chip" type="button" aria-pressed="false" data-n="14" data-pos="Utility Player" data-t="C & Systems" data-d="Low-level systems and computer networks coursework—comfortable dropping deep into memory management, sockets, and Linux environments.">C & Systems</button>
+            <button class="pick chip" type="button" aria-pressed="false" data-n="12" data-pos="Squad Depth" data-t="Java" data-d="My first programming language from AP CS A, reinforced through object-oriented design and software engineering coursework.">Java</button>
+            <button class="pick chip" type="button" aria-pressed="false" data-n="10" data-pos="Creative Spark" data-t="Game Dev & 3D" data-d="Away from data, I build indie games in Godot, GameMaker, and Blender—combining C#/GDScript logic with 3D modeling and systems design.">Game dev & 3D</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ JOURNEY: the season so far ============ -->
+<style>
+.fx{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative}
+.fx::before,.fx::after{content:"";position:absolute;left:0;top:14px;height:4px;border-radius:2px}
+.fx::before{right:0;background:var(--line)}
+.fx::after{width:calc(40% + 22px);background:var(--pitch)}
+.fx li{position:relative;padding-top:46px}
+.fx li::before{content:"";position:absolute;z-index:1;top:4px;left:0;width:24px;height:24px;border-radius:50%;background:var(--pitch);border:4px solid var(--bg)}
+.fx li.now::before{background:var(--acc)}
+.fx li.next::before{background:var(--bg);border:3px dashed var(--mut)}
+.fx-d{font:800 22px/1 var(--disp);color:var(--acc-ink)}
+.fx h3{font-size:30px;margin:8px 0}
+.fx p{margin:0;color:var(--mut);font-size:16px}
+.tag{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:6px;background:var(--acc);color:#12211a;font:700 13px/1.2 var(--body);vertical-align:3px}
+@media(max-width:900px){.fx{grid-template-columns:minmax(0,1fr);gap:30px;padding-left:40px}.fx::before,.fx::after{left:10px;top:0;width:4px;height:auto}.fx::before{bottom:0}.fx::after{height:52%}.fx li{padding-top:0}.fx li::before{left:-40px;top:0}}
+</style>
+<section id="season" class="band">
+  <div class="wrap">
+    <h2>The season so far</h2>
+    <ol class="fx">
+      <li><span class="fx-d">High school</span><h3>First touches</h3><p>Learned to code through AP Computer Science Principles and AP Computer Science A.</p></li>
+      <li><span class="fx-d">University of Virginia</span><h3>Signed for UVA</h3><p>Computer science major with an AI concentration and a data science minor.</p></li>
+      <li class="now"><span class="fx-d">Fall 2026</span><span class="tag">Now</span><h3>Upper-level fixtures</h3><p>Database systems, security, datacenter infrastructure and a data science project course.</p></li>
+      <li class="next"><span class="fx-d">May 2027</span><h3>Graduation</h3><p>Finishing my degree at the University of Virginia.</p></li>
+      <li class="next"><span class="fx-d">Next</span><h3>The big transfer</h3><p>My first full-time role in AI, data science, software engineering or security.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PROJECTS: highlights ============ -->
+<style>
+.work{background:var(--card)}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:32px}
+.clip{background:var(--bg);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;background:repeating-linear-gradient(90deg,var(--pitch) 0 44px,var(--pitch2) 44px 88px)}
+.thumb svg{display:block;width:100%;height:100%}
+.clip-b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.clip h3{font-size:32px}
+.clip p{margin:0;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card)}
+.clip .role{color:var(--ink);font-weight:600;font-size:15px}
+.clip a{margin-top:auto;padding-top:6px;font-weight:700;color:var(--acc-ink)}
+.more{margin:28px 0 0;font-size:17px}
+.more a{font-weight:700;color:var(--acc-ink)}
+</style>
+<section id="work" class="band work">
+  <div class="wrap">
+    <h2>Highlights</h2>
+    <div class="clips">
+      <!-- Project 1: DS 4002 Project 2 -->
+      <article class="clip">
+        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#f5f8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 170H290M36 170V28" stroke-opacity=".7"/><path d="M224 40V170" stroke-dasharray="2 8" stroke-opacity=".7"/><path d="M44 150 58 141 72 147 86 133 100 139 114 125 128 131 142 116 156 122 170 106 184 113 198 97 212 103 224 92"/><path d="M224 92 238 82 252 88 266 74 280 80" stroke="#ff6b1a" stroke-width="4" stroke-dasharray="7 7"/></svg></div>
+        <div class="clip-b">
+          <h3>Philadelphia home prices</h3>
+          <p>Cleaned 5.2 million city property-transfer records down to 13,900 home sales in ZIP 19147, then forecast 2016's monthly median price with a SARIMA model: 6.3% error (MAPE), against 9.2% for a seasonal naive baseline.</p>
+          <p class="tags"><span>Python</span><span>pandas</span><span>R</span><span>Time series</span></p>
+          <p class="role">Team of three. I handled the download and cleaning, plus the forecast evaluation figures.</p>
+          <a href="https://github.com/Thieron/DS-4002-group-01/tree/main/project2">View on GitHub</a>
+        </div>
+      </article>
+      <!-- Project 2: DS 4002 Project 1 -->
+      <article class="clip">
+        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#f5f8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M60 160V120H100V160M140 160V132H180V160M220 160V108H260V160M80 120V78H160V132M240 108V46M120 78V46H240"/><g fill="#ff6b1a" stroke="none"><circle cx="60" cy="164" r="7"/><circle cx="100" cy="164" r="7"/><circle cx="140" cy="164" r="7"/><circle cx="180" cy="164" r="7"/><circle cx="220" cy="164" r="7"/><circle cx="260" cy="164" r="7"/></g></svg></div>
+        <div class="clip-b">
+          <h3>Pokédex language clusters</h3>
+          <p>Took all 1,025 Pokédex entries from PokéAPI, built TF-IDF word profiles for the 18 types and 9 generations, and grouped them with hierarchical clustering. Dark and Ground turned out to share the most language.</p>
+          <p class="tags"><span>Python</span><span>R</span><span>SciPy</span><span>NLP</span></p>
+          <p class="role">Team of three. I wrote the clustering code and made the plots.</p>
+          <a href="https://github.com/Thieron/DS-4002-group-01/tree/main/project1">View on GitHub</a>
+        </div>
+      </article>
+      <!-- Project 3: Sudoku-Solver -->
+      <article class="clip">
+        <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#f5f8f2" stroke-linecap="round"><rect x="88" y="22" width="144" height="156" rx="3" stroke-width="4"/><path d="M136 22V178M184 22V178M88 74H232M88 126H232" stroke-width="2" stroke-opacity=".7"/><g font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="34" text-anchor="middle" stroke="none"><g fill="#f5f8f2"><text x="112" y="60">5</text><text x="208" y="60">3</text><text x="160" y="112">7</text><text x="112" y="164">1</text><text x="208" y="164">9</text></g><g fill="#ff6b1a"><text x="160" y="60">8</text><text x="112" y="112">4</text><text x="208" y="112">2</text><text x="160" y="164">6</text></g></g></svg></div>
+        <div class="clip-b">
+          <h3>Photo-to-solution Sudoku</h3>
+          <p>A desktop app that reads a Sudoku from a photo. OpenCV finds and straightens the grid, a two-stage classifier (hole shape, then k-nearest neighbors) reads each digit, and backtracking fills in the answer.</p>
+          <p class="tags"><span>Python</span><span>OpenCV</span><span>NumPy</span><span>Tkinter</span></p>
+          <p class="role">Solo project.</p>
+          <a href="https://github.com/Thieron/Sudoku-Solver">View on GitHub</a>
+        </div>
+      </article>
+    </div>
+    <p class="more">More code on <a href="https://github.com/Thieron">github.com/Thieron</a>.</p>
+  </div>
+</section>
+
+<!-- ============ PLAY: half-time keepy-uppy ============ -->
+<style>
+.ht-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,56px);align-items:center}
+.ht-in > div > p{margin:16px 0 0;max-width:36ch;font-size:18px}
+.ht-score{display:flex;align-items:baseline;gap:12px;margin:24px 0 0}
+#ku-n{font:900 clamp(88px,12vw,144px)/.85 var(--disp);color:var(--acc)}
+.ht-score small{font-size:18px;font-weight:600}
+#ku{display:block;width:100%;height:420px;border-radius:22px;background:rgba(0,0,0,.14);touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:860px){.ht-in{grid-template-columns:minmax(0,1fr)}#ku{height:360px}}
+</style>
+<section id="halftime" class="band pitchbg">
+  <div class="wrap ht-in">
+    <div>
+      <h2>Half-time: keepy-uppy</h2>
+      <p>Tap or click the ball to keep it off the ground. On a keyboard, focus the pitch and press space.</p>
+      <p class="ht-score"><span id="ku-n">0</span><small>keepy-ups</small></p>
+      <p>Your best: <b id="ku-best">0</b></p>
+      <p id="ku-msg" aria-live="polite">Tap the ball to start.</p>
+    </div>
+    <canvas id="ku" tabindex="0" aria-label="Keepy-uppy game. Press space to kick the ball up."></canvas>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<style>
+.contact{background:var(--acc);color:#12211a}
+.contact h2{font-size:clamp(42px,6.5vw,80px);max-width:13ch}
+.contact p{font-size:19px;max-width:52ch;margin:22px 0 0}
+.ct-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn.ink{background:#12211a;border-color:#12211a;color:#f5f8f2}
+.contact .note{color:#12211a;opacity:.85;font-size:14px}
+.contact :focus-visible{outline-color:#12211a}
+</style>
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <h2>The transfer window opens May 2027</h2>
+    <p>I'm looking for full-time roles in AI, data science, software engineering and security, in the US or abroad. If you're hiring, or just want to talk football and data, get in touch.</p>
+    <!-- EDIT: put your real email (twice), LinkedIn, GitHub, and add resume.pdf next to this file -->
+    <div class="ct-links">
+      <a class="btn ink" id="mail" href="mailto:thieroncook@gmail.com">thieroncook@gmail.com</a>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/thieron-cook-194298357/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Thieron">GitHub</a>
+      <a class="btn" href="resume.pdf">Résumé (PDF)</a>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:var(--deep);color:var(--chalk);padding:36px 0}
+.ft{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+.ft b{font:800 30px/1 var(--disp)}
+.ft p{margin:0;font-size:15px;opacity:.85}
+</style>
+<footer>
+  <div class="wrap ft">
+    <b>Full time. Thanks for watching.</b>
+    <p>© 2026 Thieron Cook. Hand-built with HTML, CSS and JavaScript. <a href="#top">Back to kick-off</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function tween(ms,fn,alive){
+  return new Promise(res=>{
+    if(RM)ms=1;
+    const t0=performance.now();
+    const f=now=>{
+      if(alive&&!alive())return res(false);
+      const k=Math.min(1,(now-t0)/ms);fn(k);
+      if(k<1)requestAnimationFrame(f);else res(true);
+    };
+    requestAnimationFrame(f);
+  });
+}
+function flash(el,cls){el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls)}
+
+/* ---- match clock ---- */
+const minEl=$('#min'),clk=$('#clk');
+function tick(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  const k=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
+  minEl.textContent=k>.995?'FT':Math.round(k*90)+"'";
+  clk.style.width=(k*100)+'%';
+}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+
+/* ---- hero tactics board ---- */
+const svg=$('#board'),ball=$('#ball'),gk=$('#gk'),pop=$('#pop'),rip=$('#rip'),net=$('#net'),tally=$('#tally');
+const passes=[...svg.querySelectorAll('.pass')],toks=[...svg.querySelectorAll('.tok')];
+let run=0,shots=0,goals=0,gkY=240,heroOn=true,started=false,resume=0;
+const place=(x,y,r=0)=>ball.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})`);
+const setGk=y=>{gkY=y;gk.setAttribute('transform',`translate(592 ${y.toFixed(1)})`)};
+const lines=v=>passes.forEach(p=>{p.style.strokeDashoffset=v;p.style.opacity=''});
+const tal=()=>{tally.textContent=`${goals} ${goals===1?'goal':'goals'} from ${shots} ${shots===1?'shot':'shots'}`};
+
+async function goalFx(x,y,alive){
+  pop.textContent='Goal!';pop.setAttribute('y',y-30);flash(pop,'show');flash(net,'hit');
+  rip.setAttribute('cy',y);
+  return tween(520,k=>{rip.setAttribute('r',6+k*46);rip.setAttribute('stroke-opacity',(1-k).toFixed(2));place(x+k*7,y,0)},alive);
+}
+async function play(){
+  const id=++run,alive=()=>id===run;
+  clearTimeout(resume);
+  lines(1);pop.classList.remove('show');setGk(240);place(110,330);
+  if(!await tween(500,()=>{},alive))return;
+  for(let i=0;i<passes.length;i++){
+    const p=passes[i],L=p.getTotalLength(),last=i===passes.length-1;
+    const ok=await tween(last?560:860,k=>{
+      const e=last?k:ease(k);
+      p.style.strokeDashoffset=1-e;
+      const q=p.getPointAtLength(e*L);place(q.x,q.y,e*420);
+      if(last)setGk(240-7*k);
+    },alive);
+    if(!ok)return;
+    if(!last){flash(toks[i+1],'rcv');await wait(220);if(!alive())return}
+  }
+  if(!await goalFx(616,232,alive))return;
+  await wait(3200);if(!alive())return;
+  const ok=await tween(500,k=>passes.forEach(p=>p.style.opacity=1-k),alive);
+  lines(1);
+  if(ok&&alive())play();
+}
+async function shoot(x,y){
+  const id=++run,alive=()=>id===run;
+  clearTimeout(resume);
+  shots++;tal();lines(1);pop.classList.remove('show');
+  const ty=220+Math.random()*40,ky=220+Math.random()*40,saved=Math.abs(ky-ty)<12;
+  const tx=saved?590:616,k0=gkY,d=Math.hypot(tx-x,ty-y),ms=Math.min(900,Math.max(300,d*1.3));
+  place(x,y);
+  const ok=await tween(ms,k=>{place(x+(tx-x)*k,y+(ty-y)*k,k*620);setGk(k0+(ky-k0)*Math.min(1,k*1.5))},alive);
+  if(!ok)return;
+  if(saved){
+    pop.textContent='Saved!';pop.setAttribute('y',ty-30);flash(pop,'show');
+    const oy=ty<240?ty-95:ty+95;
+    await tween(460,k=>place(590-k*55,ty+(oy-ty)*ease(k),620+k*240),alive);
+  }else{
+    goals++;tal();
+    await goalFx(616,ty,alive);
+  }
+  if(alive()&&!RM)resume=setTimeout(()=>{if(alive()&&heroOn)play()},4200);
+}
+svg.addEventListener('click',e=>{
+  const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  if(p.x<40||p.x>596||p.y<20||p.y>460)return;
+  shoot(p.x,p.y);
+});
+$('#shoot').addEventListener('click',()=>shoot(360+Math.random()*90,110+Math.random()*260));
+const heroIO=new IntersectionObserver(es=>{
+  heroOn=es[0].isIntersecting;
+  if(!started||RM)return;
+  if(heroOn)play();else{run++;clearTimeout(resume)}
+},{threshold:.15});
+heroIO.observe(svg);
+function startHero(){
+  started=true;
+  if(RM){lines(0);place(616,232);return}
+  if(heroOn)play();
+}
+
+/* ---- loader: ball into the net ---- */
+const ld=$('#loader');let ended=false;
+function endIntro(){
+  if(ended)return;ended=true;
+  if(ld){ld.classList.add('out');setTimeout(()=>ld.remove(),750)}
+  setTimeout(startHero,380);
+}
+async function intro(){
+  if(!ld||RM||getComputedStyle(ld).display==='none'){if(ld)ld.remove();ended=true;startHero();return}
+  const lb=$('#ld-ball'),q=(e,a,b,c)=>(1-e)**2*a+2*(1-e)*e*b+e*e*c,r=$('#ld-rip');
+  const fonts=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),wait(1500)]);
+  await wait(300);
+  await tween(900,k=>lb.setAttribute('transform',`translate(${q(k,24,100,172).toFixed(1)} ${q(k,214,-24,104).toFixed(1)}) rotate(${(k*720).toFixed(0)}) scale(${(1-.38*k).toFixed(3)})`));
+  flash($('#ld-net'),'hit');flash($('#ld-goal'),'show');
+  await tween(480,k=>{
+    r.setAttribute('r',(4+k*64).toFixed(1));r.setAttribute('stroke-opacity',(1-k).toFixed(2));
+    lb.setAttribute('transform',`translate(${(172+k*4).toFixed(1)} ${(104+k*55*ease(k)).toFixed(1)}) rotate(${(720+k*80).toFixed(0)}) scale(.62)`);
+  });
+  await Promise.all([fonts,wait(700)]);
+  endIntro();
+}
+$('#ld-skip').addEventListener('click',endIntro);
+intro();
+
+/* ---- five-a-side lineup ---- */
+const picks=[...document.querySelectorAll('.pick')];
+const luN=$('#lu-n'),luPos=$('#lu-pos'),luT=$('#lu-t'),luD=$('#lu-d');
+function pick(b){
+  picks.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+  luN.textContent=b.dataset.n;luPos.textContent=b.dataset.pos;luT.textContent=b.dataset.t;luD.textContent=b.dataset.d;
+}
+picks.forEach(b=>{
+  b.addEventListener('click',()=>pick(b));
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(b)});
+});
+
+/* ---- keepy-uppy ---- */
+const cv=$('#ku'),g=cv.getContext('2d'),kn=$('#ku-n'),kb=$('#ku-best'),km=$('#ku-msg');
+const B={x:0,y:0,vx:0,vy:0,r:24,a:0};
+let W=0,H=0,live=false,n=0,best=0,kuOn=false,raf=0,bits=[];
+try{best=+localStorage.getItem('tc-keepy-best')||0}catch(e){}
+kb.textContent=best;
+const floor=()=>H-B.r-8;
+function rest(){B.x=W/2;B.y=floor();B.vx=B.vy=0}
+function pent(x,y,s,t){g.beginPath();for(let i=0;i<5;i++){const a=t+i*1.2566-Math.PI/2;g.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s)}g.closePath();g.fill()}
+function drawBall(){
+  g.save();g.translate(B.x,B.y);g.rotate(B.a);
+  g.beginPath();g.arc(0,0,B.r,0,7);g.fillStyle='#fff';g.fill();g.clip();
+  g.fillStyle='#12211a';pent(0,0,B.r*.36,0);
+  for(let i=0;i<5;i++){const t=i*1.2566-Math.PI/2;pent(Math.cos(t)*B.r*.92,Math.sin(t)*B.r*.92,B.r*.28,t+Math.PI)}
+  g.restore();
+  g.beginPath();g.arc(B.x,B.y,B.r,0,7);g.strokeStyle='#12211a';g.lineWidth=2;g.stroke();
+}
+function draw(){
+  g.clearRect(0,0,W,H);
+  g.strokeStyle='rgba(245,248,242,.6)';g.lineWidth=3;g.beginPath();g.moveTo(18,H-8);g.lineTo(W-18,H-8);g.stroke();
+  const s=Math.max(.25,1-(floor()-B.y)/320);
+  g.fillStyle=`rgba(0,0,0,${(.3*s).toFixed(3)})`;g.beginPath();g.ellipse(B.x,H-8,B.r*1.1*s,5*s,0,0,7);g.fill();
+  bits.forEach(p=>{g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.fillRect(p.x-3,p.y-3,6,6)});g.globalAlpha=1;
+  drawBall();
+}
+function size(){
+  const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);
+  if(!live)rest();else B.x=Math.min(B.x,W-B.r);
+  draw();
+}
+const kuRO=new ResizeObserver(size);kuRO.observe(cv);
+function burst(){for(let i=0;i<26;i++){const t=Math.random()*6.283,s=2+Math.random()*4;bits.push({x:B.x,y:B.y,vx:Math.cos(t)*s,vy:Math.sin(t)*s-2,l:1,c:i%2?'#ff6b1a':'#f5f8f2'})}}
+function kick(px){
+  if(!live){live=true;n=0;km.textContent='Keep it up.'}
+  B.vy=-(10+Math.random()*1.6);
+  B.vx=Math.max(-7,Math.min(7,(B.x-px)*.18+(Math.random()-.5)*2.4));
+  n++;kn.textContent=n;
+  if(n%10===0){burst();km.textContent=`${n} and counting.`}
+  if(!raf)raf=requestAnimationFrame(step);
+}
+function drop(){
+  live=false;
+  if(n>best){best=n;kb.textContent=best;try{localStorage.setItem('tc-keepy-best',String(best))}catch(e){}km.textContent=`New best: ${n}. Tap the ball to go again.`}
+  else km.textContent=`Dropped it after ${n}. Tap the ball to go again.`;
+}
+function step(){
+  if(live){
+    B.vy+=.36;B.x+=B.vx;B.y+=B.vy;B.a+=B.vx*.06;
+    if(B.x<B.r){B.x=B.r;B.vx=Math.abs(B.vx)*.8}
+    if(B.x>W-B.r){B.x=W-B.r;B.vx=-Math.abs(B.vx)*.8}
+    if(B.y<B.r){B.y=B.r;B.vy=Math.abs(B.vy)*.4}
+    if(B.y>=floor()){B.y=floor();drop()}
+  }
+  bits=bits.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.l-=.022;return p.l>0});
+  draw();
+  raf=(kuOn&&(live||bits.length))?requestAnimationFrame(step):0;
+}
+cv.addEventListener('pointerdown',e=>{
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(Math.hypot(x-B.x,y-B.y)<B.r*2.4){e.preventDefault();kick(x)}
+});
+cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();kick(B.x+(Math.random()-.5)*16)}});
+const kuIO=new IntersectionObserver(es=>{kuOn=es[0].isIntersecting;if(kuOn&&!raf&&live)raf=requestAnimationFrame(step)});
+kuIO.observe(cv);
+
+/* ---- copy email ---- */
+$('#copy').addEventListener('click',e=>{
+  const b=e.currentTarget,t=$('#mail').textContent.trim();
+  const done=m=>{b.textContent=m;setTimeout(()=>{b.textContent='Copy email'},2200)};
+  try{navigator.clipboard.writeText(t).then(()=>done('Copied'),()=>done('Select the address to copy'))}catch(err){done('Select the address to copy')}
+});
+}
+</script>
+</body>
+</html>
