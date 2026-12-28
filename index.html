@@ -322,6 +322,8 @@ a{color:inherit}
 .tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card)}
 .clip .role{color:var(--ink);font-weight:600;font-size:15px}
 .clip a{margin-top:auto;padding-top:6px;font-weight:700;color:var(--acc-ink)}
+.clip.feat{grid-column:1/-1}
+@media(min-width:760px){.clip.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.clip.feat .thumb{aspect-ratio:auto;min-height:100%}.clip.feat .clip-b{padding:30px 32px 32px}}
 .more{margin:28px 0 0;font-size:17px}
 .more a{font-weight:700;color:var(--acc-ink)}
 </style>
@@ -329,6 +331,18 @@ a{color:inherit}
   <div class="wrap">
     <h2>Highlights</h2>
     <div class="clips">
+      <!-- Featured project: football-scout-agent -->
+      <article class="clip feat">
+        <div class="thumb"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none" stroke="#f5f8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M34 34H150Q160 34 160 44V92Q160 102 150 102H74L54 120V102H44Q34 102 34 92V44Q34 34 44 34Z"/><g font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="30" text-anchor="middle" stroke="none" fill="#f5f8f2"><text x="97" y="79">Per 90?</text></g><path d="M186 58H290" stroke-opacity=".35" stroke-width="14"/><path d="M186 58H274" stroke="#ff6b1a" stroke-width="14"/><path d="M186 92H290" stroke-opacity=".35" stroke-width="14"/><path d="M186 92H246" stroke-width="14"/><path d="M186 126H290" stroke-opacity=".35" stroke-width="14"/><path d="M186 126H226" stroke-width="14"/><path d="M34 166H290" stroke-opacity=".7"/><g font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="22" stroke="none" fill="#f5f8f2"><text x="34" y="156">SELECT</text></g><circle cx="270" cy="160" r="12" fill="#fff" stroke="#12211a" stroke-width="2"/><path d="M270 155 275 158.6 273 164.4H267L265 158.6Z" fill="#12211a" stroke="none"/></svg></div>
+        <div class="clip-b">
+          <h3>Football scout agent</h3>
+          <p>An AI agent that answers scouting questions like "Which midfielders pressed the most per 90 at the 2022 World Cup?" It looks up players, writes and runs sandboxed SQL over 115 matches of StatsBomb event data from the 2022 World Cup and Euro 2024, fixes its own query errors, and answers with the numbers behind them.</p>
+          <p>It runs free on a local model (qwen3:8b through Ollama), with the Claude API as an option. On a 33-question eval graded against gold SQL it scores 27/33 (82%), up from 23/33 before prompt fixes.</p>
+          <p class="tags"><span>Python</span><span>LLM agents</span><span>Tool calling</span><span>SQL</span><span>Ollama</span><span>Evals</span></p>
+          <p class="role">Solo project, with an ETL pipeline, 79 offline tests and CI.</p>
+          <a href="https://github.com/Thieron/football-scout-agent">View on GitHub</a>
+        </div>
+      </article>
       <!-- Project 1: DS 4002 Project 2 -->
       <article class="clip">
         <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#f5f8f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 170H290M36 170V28" stroke-opacity=".7"/><path d="M224 40V170" stroke-dasharray="2 8" stroke-opacity=".7"/><path d="M44 150 58 141 72 147 86 133 100 139 114 125 128 131 142 116 156 122 170 106 184 113 198 97 212 103 224 92"/><path d="M224 92 238 82 252 88 266 74 280 80" stroke="#ff6b1a" stroke-width="4" stroke-dasharray="7 7"/></svg></div>
